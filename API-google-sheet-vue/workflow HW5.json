@@ -1,0 +1,490 @@
+{
+  "name": "workflow HW5",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "data_product",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -704,
+        -432
+      ],
+      "id": "58e722f7-1bf1-4fc3-8082-31528c947c55",
+      "name": "Webhook",
+      "webhookId": "d8d54d91-e7dd-4e5b-8c6a-546965114ee4"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1qyyGvApkSm3336XY-4RmOVvjwLEFoX_9e5IdFWcijqY",
+          "mode": "list",
+          "cachedResultName": "Products  ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qyyGvApkSm3336XY-4RmOVvjwLEFoX_9e5IdFWcijqY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 445825265,
+          "mode": "list",
+          "cachedResultName": "products_67700317",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qyyGvApkSm3336XY-4RmOVvjwLEFoX_9e5IdFWcijqY/edit#gid=445825265"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -368,
+        -432
+      ],
+      "id": "6af9c2d1-e999-4754-83f7-3a68b00a13e9",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "QYvpgNT1X81Oa3or",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "405a19a1-b322-4e42-a7a4-a4e355e6af27",
+              "name": "id_product",
+              "value": "={{ $json['รหัสสินค้า '] }}",
+              "type": "string"
+            },
+            {
+              "id": "f2e8befc-3357-4c1d-b25f-7e88a0859abd",
+              "name": "name_product",
+              "value": "={{ $json['ชื่อสินค้า'] }}",
+              "type": "string"
+            },
+            {
+              "id": "e2c08725-f1f1-4f81-b197-173bf175357d",
+              "name": "amount_product",
+              "value": "={{ $json['จำนวน'] }}",
+              "type": "number"
+            },
+            {
+              "id": "85d44274-7576-4669-b16a-186b096db051",
+              "name": "price_product",
+              "value": "={{ $json['ราคา'] }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -112,
+        -432
+      ],
+      "id": "51ee960c-705b-4374-9367-a9dd742b9d10",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        128,
+        -432
+      ],
+      "id": "f9fea67c-7b2b-4799-aa1f-0b85b1fffc51",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "add",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -704,
+        -224
+      ],
+      "id": "4bc3f139-11f8-4cb0-8dd2-223f99e07703",
+      "name": "Webhook1",
+      "webhookId": "3a0a8b94-c460-4f61-b833-b33ac9dc7668"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e9d7f0e6-496e-4395-8006-348ef3c4c293",
+              "leftValue": "={{ $json.id_product }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "04ceee4a-1316-4ce2-86f4-b7cd83f85710",
+              "leftValue": "={{ $json.name_product }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "817a45cb-9f40-41bc-b1d7-40dfad151279",
+              "leftValue": "={{ $json.amount_product }}",
+              "rightValue": "",
+              "operator": {
+                "type": "number",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "e791e3c9-a64e-4ff6-a515-c6cf0f5dd783",
+              "leftValue": "={{ $json.price_product }}",
+              "rightValue": "",
+              "operator": {
+                "type": "number",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -368,
+        -224
+      ],
+      "id": "f90361e5-6ea0-4418-a0d0-653844a56b33",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "pandagamer006@gmail.com",
+        "subject": "ข้อมูล",
+        "emailType": "text",
+        "message": "=ข้อมูลเพิ่มแล้ว\n\n{{ $json['รหัสสินค้า '] }}\n{{ $json['ชื่อสินค้า'] }}\n{{ $json['จำนวน'] }}\n{{ $json['ราคา'] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        128,
+        -224
+      ],
+      "id": "62fae67d-5483-4b93-b860-6f05d90dd022",
+      "name": "Send a message",
+      "webhookId": "a3fbe29d-a9df-4513-a764-5efb1e76d0d2",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "IjWo3UTwh9TyghiN",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"msg\": \"กรุณากรอกข้อมูลให้ครบ\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        -112,
+        -32
+      ],
+      "id": "250a1f01-7ea0-4e54-a3da-79c56726dcb2",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"msg\": \"ข้อมูลถูกบันทึกแล้ว\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        336,
+        -224
+      ],
+      "id": "b6c86a10-5aae-4533-a673-110e2446445f",
+      "name": "Respond to Webhook2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "405a19a1-b322-4e42-a7a4-a4e355e6af27",
+              "name": "id_product",
+              "value": "={{ $json.body.id_product }}",
+              "type": "string"
+            },
+            {
+              "id": "f2e8befc-3357-4c1d-b25f-7e88a0859abd",
+              "name": "name_product",
+              "value": "={{ $json.body.name_product }}",
+              "type": "string"
+            },
+            {
+              "id": "e2c08725-f1f1-4f81-b197-173bf175357d",
+              "name": "amount_product",
+              "value": "={{ $json.body.amount_product }}",
+              "type": "number"
+            },
+            {
+              "id": "a3c8e75f-7d09-4aa4-bee0-0cd6d63e48ee",
+              "name": "price_product",
+              "value": "={{ $json.body.price_product }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -528,
+        -224
+      ],
+      "id": "8354ed84-616b-48ac-9399-23024ab0a56a",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1qyyGvApkSm3336XY-4RmOVvjwLEFoX_9e5IdFWcijqY",
+          "mode": "list",
+          "cachedResultName": "Products  ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qyyGvApkSm3336XY-4RmOVvjwLEFoX_9e5IdFWcijqY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 445825265,
+          "mode": "list",
+          "cachedResultName": "products_67700317",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qyyGvApkSm3336XY-4RmOVvjwLEFoX_9e5IdFWcijqY/edit#gid=445825265"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "รหัสสินค้า ": "={{ $('Edit Fields1').item.json.id_product }}",
+            "ชื่อสินค้า": "={{ $('Edit Fields1').item.json.name_product }}",
+            "จำนวน": "={{ $('Edit Fields1').item.json.amount_product }}",
+            "ราคา": "={{ $('Edit Fields1').item.json.price_product }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ประทับเวลา",
+              "displayName": "ประทับเวลา",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "รหัสสินค้า ",
+              "displayName": "รหัสสินค้า ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ชื่อสินค้า",
+              "displayName": "ชื่อสินค้า",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "จำนวน",
+              "displayName": "จำนวน",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ราคา",
+              "displayName": "ราคา",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -112,
+        -224
+      ],
+      "id": "b6b64b1e-b9ca-4f74-a0b9-0e73aa773821",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "QYvpgNT1X81Oa3or",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "ada9d74a-c015-42e3-a5ec-c4a2ea634b6f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bed4c5160031354603efce2423383b28c4c81875083af14f31a57afbc88ca748"
+  },
+  "id": "0v83j70kIOgWpLis",
+  "tags": []
+}
